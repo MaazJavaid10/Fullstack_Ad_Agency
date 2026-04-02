@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/briefbuilder.tsx","./src/components/campaigndashboard.tsx","./src/components/notificationbell.tsx","./src/components/quickcopygenerator.tsx","./src/hooks/usedarkmode.ts","./src/hooks/usedebounce.ts","./src/lib/ai.ts","./src/lib/api.ts"],"version":"5.6.3"}

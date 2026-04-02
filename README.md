@@ -1,148 +1,64 @@
-# 🚀 Fullstack Ad Agency Platform
+# Fullstack Ad Agency Platform
 
-A scalable full-stack advertising platform with real-time analytics,
-AI-powered insights, and campaign management.
+Monorepo: **Vite + React** frontend, **FastAPI** campaign API with **JWT**, **SlowAPI**, **Alembic** + **PostgreSQL**, **FastAPI** AI microservice (OpenAI + SSE), and **native WebSockets** for alerts.
 
-------------------------------------------------------------------------
+## Project layout
 
-## 🧰 Tech Stack
+- `frontend/` — React 18, Tailwind, Recharts, React Hook Form, Axios (`npm run dev` on port **5173**)
+- `backend/` — Campaign API (`uvicorn` on **8000**)
+- `ai_service/` — AI generation API (**8001**)
+- `docker-compose.yml` — Postgres, backend, AI, optional frontend
+- `docs/` — `RUNBOOK.md`, `openapi.yaml`, `schema.sql`, `postman_collection.json`, SQL samples
 
-### 🎨 Frontend
+## Quick start (Docker)
 
--   React 18\
--   Tailwind CSS\
--   Recharts\
--   React Hook Form\
--   Axios\
--   Vite
+1. Copy `.env.example` to `.env` at the repo root (set `SECRET_KEY`; optional `OPENAI_API_KEY`).
+2. Run:
 
-### ⚙️ Backend (Campaign API)
+```bash
+docker compose up --build
+```
 
--   FastAPI\
--   SQLAlchemy\
--   PostgreSQL\
--   JWT Authentication\
--   SlowAPI (Rate Limiting)
+3. Open http://localhost:5173 (frontend), http://localhost:8000/docs (API docs), http://localhost:8001/docs (AI service).
 
-### 🤖 AI Microservice
+Seeded login (after first backend start): **demo@example.com** / **demo12345**
 
--   FastAPI\
--   OpenAI API\
--   Server-Sent Events (SSE)\
--   Docker
+Detailed steps, JWT, WebSocket URL, and local (non-Docker) workflow: **[docs/RUNBOOK.md](docs/RUNBOOK.md)**.
 
-### 🔄 Real-Time Communication
+## Environment variables
 
--   WebSockets (FastAPI native)
+| Area | File | Variables |
+|------|------|-----------|
+| Compose | `.env` | `POSTGRES_*`, `SECRET_KEY`, `OPENAI_API_KEY`, `CORS_ORIGINS`, `VITE_*` build args for frontend image |
+| Backend | `backend/.env` | `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS`, `AI_SERVICE_URL` |
+| AI | `ai_service/.env` | `OPENAI_API_KEY`, `OPENAI_MODEL`, `CORS_ORIGINS` |
+| Frontend | `frontend/.env` | `VITE_API_URL`, `VITE_AI_URL`, `VITE_WS_URL`, optional `VITE_USE_API=true` for live API + notifications |
 
-### 🗄️ Database
+Never commit real `.env` files.
 
--   PostgreSQL\
--   Alembic (Migrations)
+## Migrations
 
-### 🐳 Orchestration
+```bash
+cd backend
+alembic upgrade head
+```
 
--   Docker Compose
+Schema reference: `docs/schema.sql` (Alembic remains the source of truth).
 
-------------------------------------------------------------------------
+## API artifacts
 
-## 📁 Project Structure
+- OpenAPI: `docs/openapi.yaml` (regenerate with `python backend/scripts/export_openapi.py` from `backend/` with deps installed)
+- Postman: `docs/postman_collection.json`
 
-Fullstack_Ad_Agency/ │ ├── backend/\
-├── frontend/\
-├── ai_service/\
-├── docker-compose.yml └── README.md
+## Ports
 
-------------------------------------------------------------------------
+| Service | Port |
+|---------|------|
+| Frontend (Compose / nginx) | 5173 → 80 |
+| Campaign API | 8000 |
+| AI service | 8001 |
+| PostgreSQL | 5432 (internal to Compose network) |
 
-## ⚡ Features
+## License
 
--   Campaign Management System\
--   Real-time Analytics Dashboard\
--   AI-powered Ad Content Generation\
--   Rate-limited APIs for security\
--   JWT-based authentication\
--   WebSocket-based live updates\
--   Scalable microservice architecture
-
-------------------------------------------------------------------------
-
-## 🛠️ Setup Instructions
-
-### 1. Clone the Repository
-
-git clone https://github.com/MaazJavaid10/Fullstack_Ad_Agency.git\
-cd Fullstack_Ad_Agency
-
-------------------------------------------------------------------------
-
-### 2. Environment Variables
-
-Backend `.env`
-DATABASE_URL=postgresql://user:password@db:5432/ad_agency\
-SECRET_KEY=your_secret_key
-
-AI Service `.env` OPENAI_API_KEY=your_openai_api_key
-
-------------------------------------------------------------------------
-
-### 3. Run with Docker
-
-docker-compose up --build
-
-------------------------------------------------------------------------
-
-## 🌐 Services
-
-Frontend: http://localhost:5173\
-Backend: http://localhost:8000\
-AI Service: http://localhost:8001
-
-------------------------------------------------------------------------
-
-## 🔐 Authentication
-
-Authorization: Bearer `<your_token>`{=html}
-
-------------------------------------------------------------------------
-
-## 📡 Real-Time Features
-
--   WebSockets for live updates\
--   SSE for AI streaming
-
-------------------------------------------------------------------------
-
-## 🧪 API Docs
-
-http://localhost:8000/docs
-
-------------------------------------------------------------------------
-
-## 📦 Deployment
-
--   AWS\
--   DigitalOcean\
--   Azure
-
-------------------------------------------------------------------------
-
-## 🤝 Contributing
-
-1.  Fork\
-2.  Create branch\
-3.  Commit\
-4.  Push\
-5.  PR
-
-------------------------------------------------------------------------
-
-## 📄 License
-
-MIT License
-
-------------------------------------------------------------------------
-
-## 👨‍💻 Author
-
-Maaz Javaid Siddique
+MIT

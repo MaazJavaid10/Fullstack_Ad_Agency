@@ -1,0 +1,887 @@
+openapi: 3.1.0
+info:
+  title: Campaign API
+  version: 1.0.0
+paths:
+  /auth/login:
+    post:
+      tags:
+      - auth
+      summary: Login
+      operationId: login_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /auth/me:
+    get:
+      tags:
+      - auth
+      summary: Me
+      operationId: me_auth_me_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+      security:
+      - HTTPBearer: []
+  /campaigns:
+    get:
+      tags:
+      - campaigns
+      summary: List Campaigns
+      operationId: list_campaigns_campaigns_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: created_at
+          title: Sort
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^(asc|desc)$
+          default: desc
+          title: Order
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+      - name: client
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Client
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Date From
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Date To
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CampaignOut'
+                title: Response List Campaigns Campaigns Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - campaigns
+      summary: Create Campaign
+      operationId: create_campaign_campaigns_post
+      security:
+      - HTTPBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /campaigns/{campaign_id}:
+    get:
+      tags:
+      - campaigns
+      summary: Get Campaign
+      operationId: get_campaign_campaigns__campaign_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Campaign Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    put:
+      tags:
+      - campaigns
+      summary: Update Campaign
+      operationId: update_campaign_campaigns__campaign_id__put
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Campaign Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - campaigns
+      summary: Delete Campaign
+      operationId: delete_campaign_campaigns__campaign_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Campaign Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /campaigns/{campaign_id}/alert-rules:
+    get:
+      tags:
+      - alert-rules
+      summary: List Rules
+      operationId: list_rules_campaigns__campaign_id__alert_rules_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Campaign Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertRuleOut'
+                title: Response List Rules Campaigns  Campaign Id  Alert Rules Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - alert-rules
+      summary: Create Rule
+      operationId: create_rule_campaigns__campaign_id__alert_rules_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Campaign Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRuleCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRuleOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /campaigns/{campaign_id}/alert-rules/{rule_id}:
+    patch:
+      tags:
+      - alert-rules
+      summary: Update Rule
+      operationId: update_rule_campaigns__campaign_id__alert_rules__rule_id__patch
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Campaign Id
+      - name: rule_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Rule Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRuleUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRuleOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - alert-rules
+      summary: Delete Rule
+      operationId: delete_rule_campaigns__campaign_id__alert_rules__rule_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Campaign Id
+      - name: rule_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Rule Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /alerts:
+    get:
+      tags:
+      - alerts
+      summary: List Alerts
+      operationId: list_alerts_alerts_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: unread_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Unread Only
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertOut'
+                title: Response List Alerts Alerts Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /alerts/{alert_id}/read:
+    post:
+      tags:
+      - alerts
+      summary: Mark Read
+      operationId: mark_read_alerts__alert_id__read_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: alert_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Alert Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /alerts/read-all:
+    post:
+      tags:
+      - alerts
+      summary: Mark All Read
+      operationId: mark_all_read_alerts_read_all_post
+      responses:
+        '204':
+          description: Successful Response
+      security:
+      - HTTPBearer: []
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Health Health Get
+components:
+  schemas:
+    AlertOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        campaign_id:
+          type: integer
+          title: Campaign Id
+        rule_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Rule Id
+        severity:
+          $ref: '#/components/schemas/AlertSeverity'
+        message:
+          type: string
+          title: Message
+        read_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Read At
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - campaign_id
+      - rule_id
+      - severity
+      - message
+      - read_at
+      - created_at
+      title: AlertOut
+    AlertRuleCreate:
+      properties:
+        metric_type:
+          $ref: '#/components/schemas/MetricType'
+        operator:
+          $ref: '#/components/schemas/RuleOperator'
+        threshold:
+          type: number
+          title: Threshold
+        enabled:
+          type: boolean
+          title: Enabled
+          default: true
+      type: object
+      required:
+      - metric_type
+      - operator
+      - threshold
+      title: AlertRuleCreate
+    AlertRuleOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        campaign_id:
+          type: integer
+          title: Campaign Id
+        metric_type:
+          $ref: '#/components/schemas/MetricType'
+        operator:
+          $ref: '#/components/schemas/RuleOperator'
+        threshold:
+          type: number
+          title: Threshold
+        enabled:
+          type: boolean
+          title: Enabled
+      type: object
+      required:
+      - id
+      - campaign_id
+      - metric_type
+      - operator
+      - threshold
+      - enabled
+      title: AlertRuleOut
+    AlertRuleUpdate:
+      properties:
+        metric_type:
+          anyOf:
+          - $ref: '#/components/schemas/MetricType'
+          - type: 'null'
+        operator:
+          anyOf:
+          - $ref: '#/components/schemas/RuleOperator'
+          - type: 'null'
+        threshold:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Threshold
+        enabled:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Enabled
+      type: object
+      title: AlertRuleUpdate
+    AlertSeverity:
+      type: string
+      enum:
+      - INFO
+      - WARNING
+      - CRITICAL
+      title: AlertSeverity
+    CampaignCreate:
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          minLength: 1
+          title: Name
+        client:
+          type: string
+          maxLength: 255
+          minLength: 1
+          title: Client
+        status:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Status
+        budget:
+          type: number
+          minimum: 0.0
+          title: Budget
+        spend:
+          type: number
+          minimum: 0.0
+          title: Spend
+        impressions:
+          type: integer
+          minimum: 0.0
+          title: Impressions
+        clicks:
+          type: integer
+          minimum: 0.0
+          title: Clicks
+        conversions:
+          type: integer
+          minimum: 0.0
+          title: Conversions
+        revenue:
+          type: number
+          minimum: 0.0
+          title: Revenue
+        trend_series:
+          anyOf:
+          - items:
+              type: object
+            type: array
+          - type: 'null'
+          title: Trend Series
+      type: object
+      required:
+      - name
+      - client
+      - status
+      - budget
+      - spend
+      - impressions
+      - clicks
+      - conversions
+      - revenue
+      title: CampaignCreate
+    CampaignOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        user_id:
+          type: integer
+          title: User Id
+        name:
+          type: string
+          title: Name
+        client:
+          type: string
+          title: Client
+        status:
+          type: string
+          title: Status
+        budget:
+          type: number
+          title: Budget
+        spend:
+          type: number
+          title: Spend
+        impressions:
+          type: integer
+          title: Impressions
+        clicks:
+          type: integer
+          title: Clicks
+        conversions:
+          type: integer
+          title: Conversions
+        revenue:
+          type: number
+          title: Revenue
+        trend_series:
+          anyOf:
+          - items:
+              type: object
+            type: array
+          - type: 'null'
+          title: Trend Series
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - id
+      - user_id
+      - name
+      - client
+      - status
+      - budget
+      - spend
+      - impressions
+      - clicks
+      - conversions
+      - revenue
+      - trend_series
+      - created_at
+      - updated_at
+      title: CampaignOut
+    CampaignUpdate:
+      properties:
+        name:
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 1
+          - type: 'null'
+          title: Name
+        client:
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 1
+          - type: 'null'
+          title: Client
+        status:
+          anyOf:
+          - type: string
+            maxLength: 64
+            minLength: 1
+          - type: 'null'
+          title: Status
+        budget:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Budget
+        spend:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Spend
+        impressions:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Impressions
+        clicks:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Clicks
+        conversions:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Conversions
+        revenue:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Revenue
+        trend_series:
+          anyOf:
+          - items:
+              type: object
+            type: array
+          - type: 'null'
+          title: Trend Series
+      type: object
+      title: CampaignUpdate
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LoginRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          title: Password
+      type: object
+      required:
+      - email
+      - password
+      title: LoginRequest
+    MetricType:
+      type: string
+      enum:
+      - CTR
+      - SPEND_RATIO
+      - IMPRESSIONS
+      - CONVERSION_RATE
+      title: MetricType
+    RuleOperator:
+      type: string
+      enum:
+      - GT
+      - GTE
+      - LT
+      - LTE
+      - EQ
+      title: RuleOperator
+    Token:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        token_type:
+          type: string
+          title: Token Type
+          default: bearer
+      type: object
+      required:
+      - access_token
+      title: Token
+    UserOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        email:
+          type: string
+          title: Email
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - email
+      - created_at
+      title: UserOut
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer

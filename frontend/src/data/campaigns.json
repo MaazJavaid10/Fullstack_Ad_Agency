@@ -1,0 +1,68 @@
+{
+  "clients": ["Acme Co", "Globex", "Initech"],
+  "campaigns": [
+    {
+      "id": "c1",
+      "name": "Spring Launch",
+      "client": "Acme Co",
+      "status": "active",
+      "budget": 10000,
+      "spend": 7500,
+      "impressions": 500000,
+      "clicks": 12000,
+      "conversions": 340,
+      "revenue": 42000,
+      "trend": [
+        { "day": "D1", "impressions": 12000, "clicks": 400 },
+        { "day": "D2", "impressions": 13500, "clicks": 420 },
+        { "day": "D3", "impressions": 14000, "clicks": 430 },
+        { "day": "D4", "impressions": 15000, "clicks": 450 },
+        { "day": "D5", "impressions": 16000, "clicks": 470 },
+        { "day": "D6", "impressions": 17000, "clicks": 480 },
+        { "day": "D7", "impressions": 18000, "clicks": 500 }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Retargeting Q2",
+      "client": "Globex",
+      "status": "paused",
+      "budget": 5000,
+      "spend": 4800,
+      "impressions": 200000,
+      "clicks": 5000,
+      "conversions": 90,
+      "revenue": 12000,
+      "trend": [
+        { "day": "D1", "impressions": 8000, "clicks": 200 },
+        { "day": "D2", "impressions": 8200, "clicks": 210 },
+        { "day": "D3", "impressions": 8300, "clicks": 215 },
+        { "day": "D4", "impressions": 8400, "clicks": 220 },
+        { "day": "D5", "impressions": 8500, "clicks": 225 },
+        { "day": "D6", "impressions": 8600, "clicks": 230 },
+        { "day": "D7", "impressions": 8700, "clicks": 235 }
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "Brand Awareness",
+      "client": "Initech",
+      "status": "active",
+      "budget": 8000,
+      "spend": 3200,
+      "impressions": 300000,
+      "clicks": 7000,
+      "conversions": 120,
+      "revenue": 18000,
+      "trend": [
+        { "day": "D1", "impressions": 10000, "clicks": 300 },
+        { "day": "D2", "impressions": 10200, "clicks": 310 },
+        { "day": "D3", "impressions": 10400, "clicks": 315 },
+        { "day": "D4", "impressions": 10600, "clicks": 320 },
+        { "day": "D5", "impressions": 10800, "clicks": 325 },
+        { "day": "D6", "impressions": 11000, "clicks": 330 },
+        { "day": "D7", "impressions": 11200, "clicks": 335 }
+      ]
+    }
+  ]
+}
